@@ -1,0 +1,26 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	Supervisor(Supervisor)
+	Data_Analyst(Data_Analyst)
+	Model_Architect(Model_Architect)
+	MLOps_Engineer(MLOps_Engineer)
+	Technical_Reviewer(Technical_Reviewer<hr/><small><em>__interrupt = before</em></small>)
+	__end__([<p>__end__</p>]):::last
+	Data_Analyst --> Supervisor;
+	MLOps_Engineer --> Supervisor;
+	Model_Architect --> Supervisor;
+	Supervisor -.-> Data_Analyst;
+	Supervisor -.-> MLOps_Engineer;
+	Supervisor -.-> Model_Architect;
+	Supervisor -.-> Technical_Reviewer;
+	Supervisor -. &nbsp;FINISH&nbsp; .-> __end__;
+	Technical_Reviewer --> Supervisor;
+	__start__ --> Supervisor;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc

@@ -1,0 +1,19 @@
+digraph G {
+ graph [bgcolor="white", pad="0.3", nodesep="0.5", ranksep="0.65", label="MLConsult Swarm | LangGraph architecture", labelloc=t, fontsize=22, fontname="Arial"];
+ node [shape=box, style="rounded,filled", fillcolor="#EAF2FA", color="#52779B", fontname="Arial", fontsize=12, margin="0.18,0.12"];
+ edge [fontname="Arial", fontsize=10, color="#536579"];
+ start [label="START / ML problem", shape=oval, fillcolor="#F0F3F6"];
+ sup [label="Supervisor\nDeterministic router", fillcolor="#DCE3FA"];
+ data [label="Data Analyst"];
+ model [label="Model Architect"];
+ ops [label="MLOps Engineer"];
+ review [label="Technical Reviewer\nHuman checkpoint before review", fillcolor="#FFF0D9"];
+ end [label="END / Proposal + review status", shape=oval, fillcolor="#E3F3E8"];
+ memory [label="Shared AgentState + MemorySaver\nMessages, plans, feedback, revision count", shape=note, fillcolor="#F0F3F6"];
+ start -> sup;
+ sup -> {data model ops review} [label="route", style=dashed];
+ {data model ops review} -> sup [constraint=false];
+ sup -> end [label="approved / retry limit", style=dashed];
+ sup -> memory [dir=both, style=dotted, label="checkpoint", constraint=false];
+ {rank=same; data model ops review}
+}
